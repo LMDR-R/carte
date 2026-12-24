@@ -358,7 +358,7 @@ const PLATSEC={id:"platgrid",t:"Vos plateaux repas",st:"Vos tarifs préférentie
 ["Plateau repas Prestige","",PR,"3 salades au choix · Coupe cocktail · Rillettes · Marquise au jambon de Bayonne · Terrine de Bourgogne · Rôti de veau · Rôti de bœuf · Plateau de fromages · Salade de fruits"]]};
 
 const CODES={pro:"PRO72",plateaux:"PLATEAU72"};
-const RUPTURES=[]; /* Henriette : ["Produit","depuis X jours","retour prévu le …"] */
+const RUPTURES=[["Rillettes de porc 350 g","Actuellement","À confirmer"]]; /* Henriette : ["Produit","depuis X jours","retour prévu le …"] */
 
 const nav=document.getElementById("nav"), content=document.getElementById("content"), chipszone=document.getElementById("chipszone");
 const TABS=[["catalogue","Catalogue"],["retrait","Retrait & Livraison"],["buffets_tab","Buffets & Plats"],["suivi","Suivi & Infos"],["pro","Demi-gros ◆"],["plateaux","Plateaux repas ◆"]];
@@ -370,9 +370,9 @@ function rowsHTML(catRows){
   let h="";
   catRows.forEach(r=>{
     if(r[0].startsWith("__")){h+=`<div class="subcat">${r[0].slice(2)}</div>`;return;}
-    const [n,px,u,desc]=r;
+    const [n,px,u,desc]=r;const enRupture=RUPTURES.some(x=>x[0]===n);
     const prix=px?`${px} <small>${u}</small>`:`<small style="letter-spacing:1px">sur demande</small>`;
-    h+=`<div class="row" data-n="${n.toLowerCase()}"><div class="pname">${n}${isMedal(n)?'<span class="mdl">🥇 Médaille d’Or</span>':""}${desc?`<span class="pdesc">${desc}</span>`:""}</div><div class="dots"></div><div class="pprice">${prix}</div><button class="plus" aria-label="Ajouter ${n}" onclick="ajouter('${n.replace(/'/g,"\\'")}','${px}','${u||""}')">+</button></div>`;
+    h+=`<div class="row" data-n="${n.toLowerCase()}"><div class="pname">${n}${isMedal(n)?'<span class="mdl">🥇 Médaille d’Or</span>':""}${desc?`<span class="pdesc">${desc}</span>`:""}</div><div class="dots"></div><div class="pprice">${prix}</div>${enRupture?`<span style="flex:0 0 auto;color:#A33B22;font-weight:600;font-size:14px">En rupture</span>`:`<button class="plus" aria-label="Ajouter ${n}" onclick="ajouter('${n.replace(/'/g,"\\'")}','${px}','${u||""}')">+</button>`}</div>`;
   });
   return h;
 }
